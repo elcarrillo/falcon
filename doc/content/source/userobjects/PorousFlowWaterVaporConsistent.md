@@ -53,7 +53,10 @@ saturated phase at the same pressure, which are continuous with the two-phase st
 and $h_v$. Its saturation remains zero.
 
 With both parameters set to `false`, this object gives the same results as
-[PorousFlowWaterVapor](PorousFlowWaterVapor.md).
+[PorousFlowWaterVapor](PorousFlowWaterVapor.md), except that on that path, and at pressures
+outside the two-phase range, a state in IAPWS-IF97 region 5 (above 1073.15 K, at pressures up
+to 50 MPa) raises an exception, so that the nonlinear solve fails and the time step is cut.
+Newton trial points can reach region 5 next to a hot intrusion.
 
 ## Example Input Syntax
 
@@ -68,13 +71,8 @@ This fluid state is designed to be used together with
 [PorousFlowHeatAdvectionSmooth](PorousFlowHeatAdvectionSmooth.md) and
 [PorousFlowHeatConductionNodalT](PorousFlowHeatConductionNodalT.md). The test
 [test/tests/porous_flow_water_vapor/steam_column_1d.i](test/tests/porous_flow_water_vapor/steam_column_1d.i)
-drives a steam front through liquid water near the boiling point. On its fixed time-step
-schedule, the
-standard objects need 176 failed nonlinear solves in 307 time steps to reach 2.3 days, while
-these objects need 1 failed solve in 64 time steps. With adaptive time stepping
-([IterationAdaptiveDT](IterationAdaptiveDT.md)), the standard objects stop after about 0.7
-days because the time step falls below its minimum, while these objects run to 2.3 days
-without failed solves.
+drives a steam front through liquid water near the boiling point, with nodes passing from
+liquid through the two-phase state to superheated steam.
 
 A two-dimensional example, in which a 300 m box of hot liquid water flashes to steam as its
 top is depressurized from 3 MPa to 0.5 MPa, is
