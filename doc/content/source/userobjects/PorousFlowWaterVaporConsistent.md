@@ -74,9 +74,9 @@ This fluid state is designed to be used together with
 drives a steam front through liquid water near the boiling point, with nodes passing from
 liquid through the two-phase state to superheated steam.
 
-A two-dimensional example, in which a 300 m box of hot liquid water flashes to steam as its
-top is depressurized from 3 MPa to 0.5 MPa, is
-[test/tests/porous_flow_water_vapor/pressure_box_2d.i](test/tests/porous_flow_water_vapor/pressure_box_2d.i).
+A second example, in which a 300 m column of hot liquid water flashes to steam as its top is
+depressurized from 3 MPa to 0.5 MPa, is
+[test/tests/porous_flow_water_vapor/pressure_column_1d.i](test/tests/porous_flow_water_vapor/pressure_column_1d.i).
 
 !syntax parameters /UserObjects/PorousFlowWaterVaporConsistent
 
